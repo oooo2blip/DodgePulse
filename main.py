@@ -65,21 +65,21 @@ class Game:
         center_x = config.SCREEN_WIDTH // 2 - btn_width // 2
         
         buttons["start"] = Button(
-            center_x, config.SCREEN_HEIGHT // 2 + 50,
+            center_x, int(config.SCREEN_HEIGHT * 0.82),
             btn_width, btn_height,
             "开始游戏", self.font_small,
             callback=self._start_game
         )
         
         buttons["restart"] = Button(
-            center_x, config.SCREEN_HEIGHT // 2 + 20,
+            center_x, int(config.SCREEN_HEIGHT * 0.78),
             btn_width, btn_height,
             "重新开始", self.font_small,
             callback=self._reset_and_start
         )
         
         buttons["quit"] = Button(
-            center_x, config.SCREEN_HEIGHT // 2 + 90,
+            center_x, int(config.SCREEN_HEIGHT * 0.88),
             btn_width, btn_height,
             "退出游戏", self.font_small,
             callback=self._quit_game
@@ -134,24 +134,36 @@ class Game:
         self.scroll_bg.draw()
         self.gradient_bg.update()
         
-        self.title_screen_title.update()
-        self.title_screen_title.draw(config.screen)
-        self.title_screen_subtitle.draw(config.screen)
+        self.draw_text("DODGE PULSE", self.font_large, config.UI_TITLE_COLOR,
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.15))
+        self.draw_text("躲避脉冲", self.font_medium, config.TEXT_COLOR,
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.25))
         
         stats = self.data_manager.get_stats_dict()
         if stats["high_score"] > 0:
             high_score_text = f"最高分: {stats['high_score']}"
             self.draw_text(high_score_text, self.font_small, config.UI_HIGHLIGHT_COLOR,
-                          config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT // 2 - 60)
-                          
-        self.draw_text("使用方向键移动", self.font_tiny, config.TEXT_COLOR,
-                      config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT // 2 - 20)
-        self.draw_text("躲避敌人,收集道具", self.font_tiny, config.TEXT_COLOR,
-                      config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT // 2 + 5)
+                          config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.38))
+            if stats["total_games"] > 0:
+                self.draw_text(f"总游戏次数: {stats['total_games']}", self.font_tiny, 
+                              (180, 180, 180),
+                              config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.44))
+        
+        self.draw_text("操作说明", self.font_medium, config.TEXT_COLOR,
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.52))
+        
+        self.draw_text("方向键 或 WASD: 移动", self.font_tiny, (200, 200, 200),
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.58))
+        self.draw_text("ESC: 暂停游戏", self.font_tiny, (200, 200, 200),
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.62))
+        
+        self.draw_text("收集金色=无敌 | 蓝色=减速 | 粉色=双倍得分", self.font_tiny, 
+                      (150, 150, 150),
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.70))
         
         if self.blink_animation.update():
-            self.draw_text("点击按钮或按 空格键 开始", self.font_medium, (0, 255, 0),
-                          config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT - 100)
+            self.draw_text("准备开始...", self.font_small, (0, 255, 0),
+                          config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.77))
                           
         mouse_pos = pygame.mouse.get_pos()
         self.buttons["start"].is_hovered = self.buttons["start"].rect.collidepoint(mouse_pos)
@@ -221,26 +233,39 @@ class Game:
         self.scroll_bg.draw()
         
         self.draw_text("游戏结束", self.font_large, (255, 0, 0),
-                      config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT // 3)
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.15))
                       
-        score_color = (255, 255, 0)
-        if self.score >= self.data_manager.get_high_score() and self.score > 0:
-            score_color = (255, 215, 0)
-            self.draw_text("新纪录!", self.font_small, (255, 215, 0),
-                          config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT // 2 - 60)
-                          
-        self.draw_text(f"最终得分: {self.score}", self.font_medium, score_color,
-                      config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT // 2)
-                      
+        is_new_record = self.score >= self.data_manager.get_high_score() and self.score > 0
+        score_color = (255, 215, 0) if is_new_record else (255, 255, 0)
+        
+        if is_new_record:
+            self.draw_text("🎉 新纪录! 🎉", self.font_medium, (255, 215, 0),
+                          config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.28))
+        
+        self.draw_text(f"最终得分", self.font_small, (200, 200, 200),
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.38))
+        self.draw_text(f"{self.score}", self.font_large, score_color,
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.46))
+        
         stats = self.data_manager.get_stats_dict()
-        self.draw_text(f"最高分: {stats['high_score']}", self.font_small, config.UI_HIGHLIGHT_COLOR,
-                      config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT // 2 + 50)
-        self.draw_text(f"到达关卡: {self.level_manager.current_level}", self.font_small, config.TEXT_COLOR,
-                      config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT // 2 + 85)
-                      
+        
+        self.draw_text("━━━━━━━━━━", self.font_medium, (100, 100, 100),
+                      config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.55))
+        
+        self.draw_text(f"历史最高分", self.font_tiny, (180, 180, 180),
+                      config.SCREEN_WIDTH // 4, int(config.SCREEN_HEIGHT * 0.62))
+        self.draw_text(f"{stats['high_score']}", self.font_medium, config.UI_HIGHLIGHT_COLOR,
+                      config.SCREEN_WIDTH // 4, int(config.SCREEN_HEIGHT * 0.68))
+        
+        self.draw_text(f"到达关卡", self.font_tiny, (180, 180, 180),
+                      config.SCREEN_WIDTH * 3 // 4, int(config.SCREEN_HEIGHT * 0.62))
+        self.draw_text(f"{self.level_manager.current_level}", self.font_medium, 
+                      self.level_manager.get_level_color(),
+                      config.SCREEN_WIDTH * 3 // 4, int(config.SCREEN_HEIGHT * 0.68))
+        
         if self.blink_animation.update():
-            self.draw_text("选择下方选项", self.font_small, (0, 255, 0),
-                          config.SCREEN_WIDTH // 2, config.SCREEN_HEIGHT - 160)
+            self.draw_text("选择下方选项继续", self.font_small, (0, 255, 0),
+                          config.SCREEN_WIDTH // 2, int(config.SCREEN_HEIGHT * 0.73))
                           
         mouse_pos = pygame.mouse.get_pos()
         self.buttons["restart"].is_hovered = self.buttons["restart"].rect.collidepoint(mouse_pos)
