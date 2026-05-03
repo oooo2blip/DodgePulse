@@ -1,0 +1,295 @@
+{
+  "augment_categories": {
+    "offense": {
+      "name": "进攻",
+      "color": [255, 100, 100],
+      "description": "提升伤害和得分能力"
+    },
+    "defense": {
+      "name": "防御",
+      "color": [100, 100, 255],
+      "description": "提升生存能力"
+    },
+    "movement": {
+      "name": "机动",
+      "color": [100, 255, 100],
+      "description": "提升移动和控制能力"
+    },
+    "utility": {
+      "name": "辅助",
+      "color": [255, 215, 0],
+      "description": "各种实用增益"
+    }
+  },
+  "augment_types": {
+    "speed_boost_1": {
+      "id": "speed_boost_1",
+      "name": "疾风步 I",
+      "description": "移动速度提升 15%",
+      "category": "movement",
+      "tier": 1,
+      "max_stacks": 3,
+      "effects": {
+        "move_speed_bonus": 0.15
+      },
+      "icon": "boot"
+    },
+    "speed_boost_2": {
+      "id": "speed_boost_2",
+      "name": "疾风步 II",
+      "description": "移动速度提升 25%",
+      "category": "movement",
+      "tier": 2,
+      "max_stacks": 2,
+      "requires": ["speed_boost_1"],
+      "effects": {
+        "move_speed_bonus": 0.25
+      },
+      "icon": "boot"
+    },
+    "speed_boost_3": {
+      "id": "speed_boost_3",
+      "name": "疾风步 III",
+      "description": "移动速度提升 40%",
+      "category": "movement",
+      "tier": 3,
+      "max_stacks": 1,
+      "requires": ["speed_boost_2"],
+      "effects": {
+        "move_speed_bonus": 0.40
+      },
+      "icon": "boot"
+    },
+    "score_multiplier_1": {
+      "id": "score_multiplier_1",
+      "name": "财富之手 I",
+      "description": "得分倍率增加 1.2x",
+      "category": "offense",
+      "tier": 1,
+      "max_stacks": 3,
+      "effects": {
+        "score_multiplier_bonus": 1.2
+      },
+      "icon": "coin"
+    },
+    "score_multiplier_2": {
+      "id": "score_multiplier_2",
+      "name": "财富之手 II",
+      "description": "得分倍率增加 1.5x",
+      "category": "offense",
+      "tier": 2,
+      "max_stacks": 2,
+      "requires": ["score_multiplier_1"],
+      "effects": {
+        "score_multiplier_bonus": 1.5
+      },
+      "icon": "coin"
+    },
+    "score_multiplier_3": {
+      "id": "score_multiplier_3",
+      "name": "财富之手 III",
+      "description": "得分倍率增加 2.0x",
+      "category": "offense",
+      "tier": 3,
+      "max_stacks": 1,
+      "requires": ["score_multiplier_2"],
+      "effects": {
+        "score_multiplier_bonus": 2.0
+      },
+      "icon": "coin"
+    },
+    "enemy_slow_1": {
+      "id": "enemy_slow_1",
+      "name": "时间减速 I",
+      "description": "敌人移动速度降低 15%",
+      "category": "defense",
+      "tier": 1,
+      "max_stacks": 3,
+      "effects": {
+        "enemy_slow_multiplier": 0.85
+      },
+      "icon": "clock"
+    },
+    "enemy_slow_2": {
+      "id": "enemy_slow_2",
+      "name": "时间减速 II",
+      "description": "敌人移动速度降低 25%",
+      "category": "defense",
+      "tier": 2,
+      "max_stacks": 2,
+      "requires": ["enemy_slow_1"],
+      "effects": {
+        "enemy_slow_multiplier": 0.75
+      },
+      "icon": "clock"
+    },
+    "enemy_slow_3": {
+      "id": "enemy_slow_3",
+      "name": "时间减速 III",
+      "description": "敌人移动速度降低 40%",
+      "category": "defense",
+      "tier": 3,
+      "max_stacks": 1,
+      "requires": ["enemy_slow_2"],
+      "effects": {
+        "enemy_slow_multiplier": 0.60
+      },
+      "icon": "clock"
+    },
+    "damage_reduction_1": {
+      "id": "damage_reduction_1",
+      "name": "坚韧护甲 I",
+      "description": "受到的伤害降低 15%",
+      "category": "defense",
+      "tier": 1,
+      "max_stacks": 3,
+      "effects": {
+        "damage_reduction": 0.15
+      },
+      "icon": "shield"
+    },
+    "damage_reduction_2": {
+      "id": "damage_reduction_2",
+      "name": "坚韧护甲 II",
+      "description": "受到的伤害降低 25%",
+      "category": "defense",
+      "tier": 2,
+      "max_stacks": 2,
+      "requires": ["damage_reduction_1"],
+      "effects": {
+        "damage_reduction": 0.25
+      },
+      "icon": "shield"
+    },
+    "damage_reduction_3": {
+      "id": "damage_reduction_3",
+      "name": "坚韧护甲 III",
+      "description": "受到的伤害降低 40%",
+      "category": "defense",
+      "tier": 3,
+      "max_stacks": 1,
+      "requires": ["damage_reduction_2"],
+      "effects": {
+        "damage_reduction": 0.40
+      },
+      "icon": "shield"
+    },
+    "auto_heal_1": {
+      "id": "auto_heal_1",
+      "name": "生命回复 I",
+      "description": "每5秒自动回复 5% 生命值",
+      "category": "utility",
+      "tier": 1,
+      "max_stacks": 3,
+      "effects": {
+        "auto_heal_rate": 0.01
+      },
+      "icon": "heart"
+    },
+    "auto_heal_2": {
+      "id": "auto_heal_2",
+      "name": "生命回复 II",
+      "description": "每5秒自动回复 10% 生命值",
+      "category": "utility",
+      "tier": 2,
+      "max_stacks": 2,
+      "requires": ["auto_heal_1"],
+      "effects": {
+        "auto_heal_rate": 0.02
+      },
+      "icon": "heart"
+    },
+    "auto_heal_3": {
+      "id": "auto_heal_3",
+      "name": "生命回复 III",
+      "description": "每5秒自动回复 15% 生命值",
+      "category": "utility",
+      "tier": 3,
+      "max_stacks": 1,
+      "requires": ["auto_heal_2"],
+      "effects": {
+        "auto_heal_rate": 0.03
+      },
+      "icon": "heart"
+    },
+    "player_size_reduce": {
+      "id": "player_size_reduce",
+      "name": "幽灵形态",
+      "description": "玩家体积缩小 20%，更容易躲避",
+      "category": "movement",
+      "tier": 1,
+      "max_stacks": 2,
+      "effects": {
+        "player_size_multiplier": 0.8
+      },
+      "icon": "ghost"
+    },
+    "invincible_extend": {
+      "id": "invincible_extend",
+      "name": "无敌延长",
+      "description": "无敌道具持续时间增加 50%",
+      "category": "utility",
+      "tier": 2,
+      "max_stacks": 2,
+      "effects": {
+        "invincible_duration_multiplier": 1.5
+      },
+      "icon": "star"
+    },
+    "dash_cooldown_reduce": {
+      "id": "dash_cooldown_reduce",
+      "name": "疾风冷却",
+      "description": "冲刺技能冷却减少 30%",
+      "category": "movement",
+      "tier": 2,
+      "max_stacks": 2,
+      "effects": {
+        "dash_cooldown_multiplier": 0.7
+      },
+      "icon": "wind"
+    },
+    "shield_duration_extend": {
+      "id": "shield_duration_extend",
+      "name": "护盾延长",
+      "description": "护盾技能持续时间增加 50%",
+      "category": "defense",
+      "tier": 2,
+      "max_stacks": 2,
+      "effects": {
+        "shield_duration_multiplier": 1.5
+      },
+      "icon": "shield_plus"
+    },
+    "critical_hits": {
+      "id": "critical_hits",
+      "name": "幸运星",
+      "description": "10% 几率获得双倍分数",
+      "category": "offense",
+      "tier": 2,
+      "max_stacks": 3,
+      "effects": {
+        "critical_chance": 0.1
+      },
+      "icon": "clover"
+    },
+    "combo_booster": {
+      "id": "combo_booster",
+      "name": "连击大师",
+      "description": "连续存活获得额外分数",
+      "category": "offense",
+      "tier": 3,
+      "max_stacks": 1,
+      "effects": {
+        "combo_multiplier": 1.1
+      },
+      "icon": "fire"
+    }
+  },
+  "selection_settings": {
+    "interval": 15000,
+    "options_count": 3,
+    "tier_1_chance": 0.5,
+    "tier_2_chance": 0.35,
+    "tier_3_chance": 0.15
+  }
+}

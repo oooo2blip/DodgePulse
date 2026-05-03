@@ -1,0 +1,125 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "name": "入门",
+      "threshold_time": 0,
+      "threshold_score": 0,
+      "enemy_spawn_interval": 1200,
+      "enemy_min_speed": 2,
+      "enemy_max_speed": 4,
+      "enemy_types": {
+        "straight": 1.0,
+        "tracking": 0.0,
+        "random": 0.0
+      },
+      "color": [100, 200, 100],
+      "waves": 5,
+      "boss_wave": false,
+      "augment_drops": 2
+    },
+    {
+      "level": 2,
+      "name": "进阶",
+      "threshold_time": 15,
+      "threshold_score": 100,
+      "enemy_spawn_interval": 1000,
+      "enemy_min_speed": 3,
+      "enemy_max_speed": 5,
+      "enemy_types": {
+        "straight": 0.7,
+        "tracking": 0.2,
+        "random": 0.1
+      },
+      "color": [200, 200, 100],
+      "waves": 6,
+      "boss_wave": false,
+      "augment_drops": 2
+    },
+    {
+      "level": 3,
+      "name": "困难",
+      "threshold_time": 30,
+      "threshold_score": 300,
+      "enemy_spawn_interval": 800,
+      "enemy_min_speed": 4,
+      "enemy_max_speed": 6,
+      "enemy_types": {
+        "straight": 0.5,
+        "tracking": 0.3,
+        "random": 0.2
+      },
+      "color": [200, 150, 100],
+      "waves": 7,
+      "boss_wave": true,
+      "boss_type": "basic",
+      "augment_drops": 3
+    },
+    {
+      "level": 4,
+      "name": "噩梦",
+      "threshold_time": 50,
+      "threshold_score": 600,
+      "enemy_spawn_interval": 600,
+      "enemy_min_speed": 5,
+      "enemy_max_speed": 8,
+      "enemy_types": {
+        "straight": 0.3,
+        "tracking": 0.4,
+        "random": 0.3
+      },
+      "color": [200, 100, 100],
+      "waves": 8,
+      "boss_wave": false,
+      "augment_drops": 3
+    },
+    {
+      "level": 5,
+      "name": "地狱",
+      "threshold_time": 75,
+      "threshold_score": 1000,
+      "enemy_spawn_interval": 500,
+      "enemy_min_speed": 6,
+      "enemy_max_speed": 10,
+      "enemy_types": {
+        "straight": 0.2,
+        "tracking": 0.4,
+        "random": 0.4
+      },
+      "color": [255, 50, 50],
+      "waves": 10,
+      "boss_wave": true,
+      "boss_type": "advanced",
+      "augment_drops": 4
+    },
+    {
+      "level": 6,
+      "name": "无尽",
+      "threshold_time": 120,
+      "threshold_score": 2000,
+      "enemy_spawn_interval": 400,
+      "enemy_min_speed": 7,
+      "enemy_max_speed": 12,
+      "enemy_types": {
+        "straight": 0.15,
+        "tracking": 0.35,
+        "random": 0.35,
+        "fast": 0.1,
+        "explosive": 0.05
+      },
+      "color": [128, 0, 128],
+      "waves": 999,
+      "boss_wave": true,
+      "boss_type": "elite",
+      "augment_drops": 999,
+      "infinite": true
+    }
+  ],
+  "global_settings": {
+    "use_time_threshold": true,
+    "base_score_per_second": 1,
+    "player_base_health": 100.0,
+    "player_base_speed": 5.0,
+    "player_size": 40
+  }
+}

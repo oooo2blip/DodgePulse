@@ -1,0 +1,60 @@
+{
+  "powerup_types": {
+    "invincible": {
+      "name": "无敌",
+      "description": "短暂无敌时间",
+      "duration": 5000,
+      "size": 30,
+      "speed": 2,
+      "color": [255, 215, 0],
+      "symbol": "star",
+      "weight": 0.3
+    },
+    "slow": {
+      "name": "减速",
+      "description": "敌人移动速度减半",
+      "duration": 5000,
+      "size": 30,
+      "speed": 2,
+      "color": [0, 191, 255],
+      "symbol": "clock",
+      "weight": 0.3
+    },
+    "score": {
+      "name": "双倍得分",
+      "description": "得分翻倍",
+      "duration": 5000,
+      "size": 30,
+      "speed": 2,
+      "color": [255, 105, 180],
+      "symbol": "diamond",
+      "weight": 0.25
+    },
+    "heal": {
+      "name": "恢复",
+      "description": "立即恢复生命值",
+      "duration": 0,
+      "heal_amount": 25,
+      "size": 30,
+      "speed": 2,
+      "color": [0, 255, 0],
+      "symbol": "heart",
+      "weight": 0.1
+    },
+    "magnet": {
+      "name": "磁铁",
+      "description": "自动吸引附近道具",
+      "duration": 8000,
+      "size": 30,
+      "speed": 2,
+      "color": [138, 43, 226],
+      "symbol": "magnet",
+      "weight": 0.05
+    }
+  },
+  "spawn_settings": {
+    "interval": 8000,
+    "chance": 0.7,
+    "max_active": 3
+  }
+}
