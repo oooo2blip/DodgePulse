@@ -1,0 +1,143 @@
+{
+  "boss_types": {
+    "basic": {
+      "name": "脉冲守护者",
+      "description": "基础Boss，发射追踪弹",
+      "size": 80,
+      "max_health": 100.0,
+      "speed": 1.0,
+      "color": [255, 0, 100],
+      "inner_color": [200, 0, 80],
+      "phases": [
+        {
+          "phase": 1,
+          "health_threshold": 1.0,
+          "attack_pattern": "tracking_barrage",
+          "spawn_interval": 2000,
+          "minion_types": ["straight"],
+          "movement": "horizontal"
+        }
+      ],
+      "rewards": {
+        "score": 500,
+        "augment": true
+      }
+    },
+    "advanced": {
+      "name": "混沌核心",
+      "description": "多阶段Boss，攻击模式多变",
+      "size": 100,
+      "max_health": 200.0,
+      "speed": 1.5,
+      "color": [180, 0, 255],
+      "inner_color": [140, 0, 200],
+      "phases": [
+        {
+          "phase": 1,
+          "health_threshold": 1.0,
+          "attack_pattern": "straight_barrage",
+          "spawn_interval": 1500,
+          "minion_types": ["straight", "fast"],
+          "movement": "horizontal"
+        },
+        {
+          "phase": 2,
+          "health_threshold": 0.6,
+          "attack_pattern": "tracking_barrage",
+          "spawn_interval": 1200,
+          "minion_types": ["tracking"],
+          "movement": "circular"
+        },
+        {
+          "phase": 3,
+          "health_threshold": 0.3,
+          "attack_pattern": "chaos_barrage",
+          "spawn_interval": 1000,
+          "minion_types": ["tracking", "random", "explosive"],
+          "movement": "teleport"
+        }
+      ],
+      "rewards": {
+        "score": 1000,
+        "augment": true
+      }
+    },
+    "elite": {
+      "name": "虚空领主",
+      "description": "终极Boss，全模式攻击",
+      "size": 120,
+      "max_health": 350.0,
+      "speed": 2.0,
+      "color": [0, 0, 0],
+      "inner_color": [50, 0, 50],
+      "phases": [
+        {
+          "phase": 1,
+          "health_threshold": 1.0,
+          "attack_pattern": "dense_barrage",
+          "spawn_interval": 800,
+          "minion_types": ["straight", "fast", "big"],
+          "movement": "horizontal"
+        },
+        {
+          "phase": 2,
+          "health_threshold": 0.7,
+          "attack_pattern": "tracking_storm",
+          "spawn_interval": 600,
+          "minion_types": ["tracking"],
+          "movement": "circular"
+        },
+        {
+          "phase": 3,
+          "health_threshold": 0.4,
+          "attack_pattern": "ultimate_barrage",
+          "spawn_interval": 500,
+          "minion_types": ["straight", "tracking", "random", "fast", "big", "explosive"],
+          "movement": "chaos"
+        }
+      ],
+      "rewards": {
+        "score": 2000,
+        "augment": true
+      }
+    }
+  },
+  "attack_patterns": {
+    "straight_barrage": {
+      "name": "直线弹幕",
+      "description": "发射多排直线弹",
+      "enemy_count": 5,
+      "spread": 0.8
+    },
+    "tracking_barrage": {
+      "name": "追踪风暴",
+      "description": "发射追踪弹",
+      "enemy_count": 3,
+      "spread": 0.5
+    },
+    "chaos_barrage": {
+      "name": "混乱弹雨",
+      "description": "发射各种类型的子弹",
+      "enemy_count": 8,
+      "spread": 1.0
+    },
+    "dense_barrage": {
+      "name": "密集弹幕",
+      "description": "发射极密集的直线弹",
+      "enemy_count": 12,
+      "spread": 0.3
+    },
+    "tracking_storm": {
+      "name": "追踪狂潮",
+      "description": "发射大量追踪弹",
+      "enemy_count": 8,
+      "spread": 0.6
+    },
+    "ultimate_barrage": {
+      "name": "终极弹幕",
+      "description": "全屏攻击",
+      "enemy_count": 15,
+      "spread": 1.0
+    }
+  }
+}
