@@ -5,6 +5,18 @@ from player import Player
 from enemy import EnemyManager
 
 
+def get_chinese_font(size):
+    font_names = ["microsoftyahei", "simhei", "simsun", "msyh", "meiryo", "msgothic"]
+    for name in font_names:
+        try:
+            font = pygame.font.SysFont(name, size)
+            test = font.render("测试", True, (255, 255, 255))
+            return font
+        except:
+            continue
+    return pygame.font.Font(None, size)
+
+
 class Game:
     def __init__(self):
         self.player = Player()
@@ -12,9 +24,9 @@ class Game:
         self.score = 0
         self.start_time = 0
         self.game_state = "START"
-        self.font_large = pygame.font.Font(None, 74)
-        self.font_medium = pygame.font.Font(None, 48)
-        self.font_small = pygame.font.Font(None, 36)
+        self.font_large = get_chinese_font(74)
+        self.font_medium = get_chinese_font(48)
+        self.font_small = get_chinese_font(36)
 
     def draw_text(self, text, font, color, x, y, center=True):
         text_surface = font.render(text, True, color)
