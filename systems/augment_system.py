@@ -2,7 +2,7 @@ import random
 import pygame
 import config
 from typing import List, Dict, Optional
-from ecs import System, World, Entity, AugmentComponent
+from ecs import System, World, Entity, AugmentComponent, HealthComponent
 from event_bus import EventTypes, emit
 from config_loader import config_loader
 
@@ -58,8 +58,6 @@ class AugmentSystem(System):
                     augment_comp.effects["magnet_active"] = False
     
     def _update_auto_heal(self, player: Entity, augment_comp: AugmentComponent, dt: float):
-        health_comp = player.get_component(AugmentComponent)
-        from ecs import HealthComponent
         health_comp = player.get_component(HealthComponent)
         if not health_comp:
             return

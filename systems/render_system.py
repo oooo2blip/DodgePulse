@@ -1,7 +1,7 @@
 import pygame
 import math
 import config
-from ecs import System, World, Entity, PositionComponent, VelocityComponent, SizeComponent, ColorComponent, HealthComponent, RenderComponent, EnemyComponent, PowerUpComponent, BossComponent
+from ecs import System, World, Entity, PositionComponent, VelocityComponent, SizeComponent, ColorComponent, HealthComponent, RenderComponent, EnemyComponent, PowerUpComponent, BossComponent, AugmentComponent, SkillComponent
 from event_bus import EventTypes
 
 

@@ -2,7 +2,7 @@ import pygame
 import random
 import math
 import config
-from ecs import System, World, Entity, PositionComponent, VelocityComponent, SizeComponent, ColorComponent, RenderComponent, PowerUpComponent
+from ecs import System, World, Entity, PositionComponent, VelocityComponent, SizeComponent, ColorComponent, HealthComponent, RenderComponent, PowerUpComponent, AugmentComponent
 from event_bus import EventTypes, emit
 from config_loader import config_loader
 
